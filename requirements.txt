@@ -1,4 +1,4 @@
-black
-coverage
-pytest
-xmltodict
+black~=26.10.1
+coverage~=7.18.0
+pytest~=9.2.0
+xmltodict~=1.0.5

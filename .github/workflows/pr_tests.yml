@@ -13,8 +13,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install dependencies
-        run: pip3 install -r requirements.txt
-        shell: bash
+        run: |
+          pip3 install --only-binary :all: -r requirements.txt
       - name: Run tests
         run: coverage run -m pytest
       - name: Export coverage
