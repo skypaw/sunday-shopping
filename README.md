@@ -1,4 +1,4 @@
-![deploy-static-site](https://github.com/skypaw/sunday-shopping/actions/workflows/static.yml/badge.svg)
+![deploy-static-site](https://github.com/skypaw/sunday-shopping/actions/workflows/static.yml/badge.svg) [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=skypaw_czyjesthandlowa&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=skypaw_czyjesthandlowa)
 ## sunday-shopping 📅
 
 #### Background:
