@@ -33,7 +33,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name : Install dependencies
-        run: pip3 install -r requirements.txt
+        run: |
+          pip3 install --only-binary :all: -r requirements.txt
         shell: bash
       - name: Filter dates
         run: python 'scripts/filter_data.py'
