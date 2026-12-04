@@ -33,3 +33,4 @@ class TestFilterData:
     @patch('scripts.filter_data.datetime', patch_now(MONDAY_DATE))
     def test_remove_past_monday(self):
         assert FilterDates.remove_past(SUNDAY_DATE) is None
+#test
