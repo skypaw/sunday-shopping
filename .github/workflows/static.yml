@@ -6,7 +6,13 @@ on:
   push:
     branches: [ "main" ]
   schedule:
-    - cron: '3 0 * * *'
+    - cron: '17 19 * * *'
+      timezone: "Europe/Warsaw"
+    - cron: '17 21 * * *'
+      timezone: "Europe/Warsaw"
+    - cron: '17 23 * * *'
+      timezone: "Europe/Warsaw"
+    - cron: '17 1 * * *'   # fallback
       timezone: "Europe/Warsaw"
 
     # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -30,6 +36,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Wait until after midnight
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date +%H)" -ge 19 ]; then
+            sleep $(( $(date -d 'tomorrow 00:03' +%s) - $(date +%s) ))
+          fi
       - name: Checkout
         uses: actions/checkout@v7
       - name : Install dependencies
